@@ -1,4 +1,4 @@
-// Функция для добавления эффекта "clicked" на кнопку
+// Функция для анимации кнопки при клике
 function addClickAnimation(btn) {
   btn.classList.add('clicked');
   setTimeout(() => btn.classList.remove('clicked'), 300);
@@ -7,7 +7,7 @@ function addClickAnimation(btn) {
 // Простое окно
 const openBtn = document.getElementById('openBtn');
 openBtn.addEventListener('click', function(){
-  addClickAnimation(openBtn); // анимация кнопки
+  addClickAnimation(openBtn);
   const w = window.open('', '_blank', 'width=480,height=320,menubar=no,toolbar=no');
   if(!w) { alert('Блокировщик всплывающих окон не позволяет открыть новое окно.'); return; }
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Текст</title></head><body style="font-family:Arial,Helvetica,sans-serif;padding:16px;"><h2>Привет!</h2><p>Это текст, открытый в новом окне через <code>window.open</code>.</p></body></html>');
@@ -17,7 +17,7 @@ openBtn.addEventListener('click', function(){
 // Стилизованное окно
 const openStyledBtn = document.getElementById('openStyledBtn');
 openStyledBtn.addEventListener('click', function(){
-  addClickAnimation(openStyledBtn); // анимация кнопки
+  addClickAnimation(openStyledBtn);
   const features = [
     'width=640,height=420',
     'left='+ (screen.width/2 - 320),
