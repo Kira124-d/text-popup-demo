@@ -1,13 +1,23 @@
-// Открывает простое окно с текстом
-document.getElementById('openBtn').addEventListener('click', function(){
+// Функция для анимации кнопки при клике
+function addClickAnimation(btn) {
+  btn.classList.add('clicked');
+  setTimeout(() => btn.classList.remove('clicked'), 300);
+}
+
+// Простое окно
+const openBtn = document.getElementById('openBtn');
+openBtn.addEventListener('click', function(){
+  addClickAnimation(openBtn);
   const w = window.open('', '_blank', 'width=480,height=320,menubar=no,toolbar=no');
   if(!w) { alert('Блокировщик всплывающих окон не позволяет открыть новое окно.'); return; }
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Текст</title></head><body style="font-family:Arial,Helvetica,sans-serif;padding:16px;"><h2>Привет!</h2><p>Это текст, открытый в новом окне через <code>window.open</code>.</p></body></html>');
   w.document.close();
 });
 
-// Открывает стилизованное окно и передаёт более сложный контент
-document.getElementById('openStyledBtn').addEventListener('click', function(){
+// Стилизованное окно
+const openStyledBtn = document.getElementById('openStyledBtn');
+openStyledBtn.addEventListener('click', function(){
+  addClickAnimation(openStyledBtn);
   const features = [
     'width=640,height=420',
     'left='+ (screen.width/2 - 320),
@@ -28,7 +38,8 @@ document.getElementById('openStyledBtn').addEventListener('click', function(){
         .container{max-width:560px;margin:0 auto}
         h1{margin-top:0}
         .em{color:#0ea5e9;font-weight:700}
-        button{margin-top:12px;padding:8px 12px;border-radius:8px;border:0;background:#0ea5e9;color:white;cursor:pointer}
+        button{margin-top:12px;padding:8px 12px;border-radius:8px;border:0;background:#0ea5e9;color:white;cursor:pointer;transition:transform 0.2s ease;}
+        button:active{transform:scale(0.95);}
       </style>
     </head>
     <body>
