@@ -1,0 +1,17 @@
+name: CI - Basic checks
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  check-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check index.html exists
+        run: |
+          if [ ! -f index.html ]; then
+            echo "index.html not found" >&2
+            exit 1
+          fi
